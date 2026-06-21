@@ -1,7 +1,7 @@
 package learningSpringbootApp.understandingJPA.OneToOne.controllers;
 
 
-import learningSpringbootApp.understandingJPA.JpaL1andL2caching.entity.UserDetails;
+import learningSpringbootApp.understandingJPA.OneToOne.dto.UserDetails121DTO;
 import learningSpringbootApp.understandingJPA.OneToOne.entity.UserDetails121;
 import learningSpringbootApp.understandingJPA.OneToOne.service.UserDetailsService121;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ public class UserController121 {
     /**
      * OneToOne
      */
-    @PostMapping(path = "/add")
+    @PostMapping(path = "/user/add")
     public UserDetails121 addUser(@RequestBody UserDetails121 userDetails) {
 
         return userDetailsService121.saveUser(userDetails);
@@ -31,9 +31,9 @@ public class UserController121 {
     }
 
     @GetMapping(path = "/user/get/{id}")
-    public UserDetails121 getUser(@PathVariable Long id) {
+    public UserDetails121DTO getUser(@PathVariable Long id) {
 
-        return userDetailsService121.getUser(id);
+        return userDetailsService121.findById(id).toDTO();
     }
 
     @DeleteMapping(path = "/user/delete/{id}")

@@ -1,6 +1,7 @@
 package learningSpringbootApp.understandingJPA.OneToOne.entity;
 
 import jakarta.persistence.*;
+import learningSpringbootApp.understandingJPA.OneToOne.dto.UserDetails121DTO;
 
 @Entity
 @Table(name = "user_details_121")
@@ -13,11 +14,14 @@ public class UserDetails121 {
     private String phone;
 
 
-    @OneToOne(cascade = CascadeType.ALL)
+    //here if we do FetchType.LAZY then we will get error in get api
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "address_id", referencedColumnName = "id")
+//    @JsonIgnore   This will ignore the child data while sending the response on get APIs
     private UserAddress121 userAddress121;
 
 
+    /// /when we want to have 121 relation with composite key
 //    @OneToOne(cascade = CascadeType.ALL)
 //    @JoinColumns({
 //            @JoinColumn(name = "address_street", referencedColumnName = "street"),
@@ -28,6 +32,12 @@ public class UserDetails121 {
     // constructors
     public UserDetails121() {
     }
+
+    //functions
+    public UserDetails121DTO toDTO() {
+        return new UserDetails121DTO(this); //here this means UserDetails121 itself
+    }
+
 
     // getters and setters
 
